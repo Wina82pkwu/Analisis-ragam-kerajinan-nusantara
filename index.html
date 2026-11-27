@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modul Ajar PKWU Kelas XI - SMAN 1 Tamban Catur</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        nusantara: {
+                            50: '#fdf8f6',
+                            100: '#f2e8e5',
+                            200: '#eaddd7',
+                            300: '#e0cec7',
+                            400: '#d2bab0',
+                            500: '#bfa094',
+                            600: '#a18072',
+                            700: '#846358',
+                            800: '#43302b',
+                            900: '#2b1e1a',
+                        },
+                        ambercraft: {
+                            500: '#d97706',
+                            600: '#b45309',
+                            700: '#92400e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom scrollbar dan efek print */
+        @media print {
+            .no-print { display: none !important; }
+            .print-only { display: block !important; }
+            body { background: white !important; color: black !important; }
+        }
+        .tab-active {
+            border-bottom: 3px solid #b45309;
+            color: #92400e;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-slate-800 antialiased selection:bg-amber-200 selection:text-amber-900">
+
+    <!-- Navbar / Navigasi Utama -->
+    <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-stone-200 shadow-sm no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Brand / Identitas Sekolah -->
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-600 to-orange-800 flex items-center justify-center text-white shadow-md">
+                        <i class="fa-solid fa-Hands-Holding-Circle text-lg"></i>
+                        <span class="font-display font-bold text-lg">PK</span>
+                    </div>
+                    <div>
+                        <span class="font-display font-bold text-slate-900 text-sm sm:text-base block leading-tight">MODUL AJAR PKWU</span>
+                        <span class="text-xs font-medium text-amber-700 block">SMAN 1 Tamban Catur • Kelas XI</span>
+                    </div>
+                </div>
+
+                <!-- Menu Desktop -->
+                <div class="hidden md:flex space-x-1 lg:space-x-2">
+                    <a href="#informasi-umum" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-amber-700 hover:bg-amber-50 transition">Identitas Modul</a>
+                    <a href="#materi-konsep" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-amber-700 hover:bg-amber-50 transition">Konsep Kerajinan</a>
+                    <a href="#ragam-analisis" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-amber-700 hover:bg-amber-50 transition">Ragam & Analisis</a>
+                    <a href="#lkpd-interaktif" class="px-3 py-2 rounded-lg text-sm font-medium text-slate-600 hover:text-amber-700 hover:bg-amber-50 transition">LKPD Digital</a>
+                    <a href="#evaluasi" class="px-3 py-2 rounded-lg text-sm font-medium bg-amber-600 text-white hover:bg-amber-700 transition shadow-sm">Kuis Evaluasi</a>
+                </div>
+
+                <!-- Tombol Menu Mobile -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="p-2 rounded-lg text-slate-600 hover:bg-stone-100 focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-stone-200 px-4 pt-2 pb-4 space-y-1">
+            <a href="#informasi-umum" class="block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-amber-50">1. Identitas & Tujuan</a>
+            <a href="#materi-konsep" class="block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-amber-50">2. Konsep Nusantara & Mancanegara</a>
+            <a href="#ragam-analisis" class="block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-amber-50">3. Eksplorasi Ragam Kerajinan</a>
+            <a href="#lkpd-interaktif" class="block px-3 py-2 rounded-lg text-base font-medium text-slate-700 hover:bg-amber-50">4. LKPD Analisis Siswa</a>
+            <a href="#evaluasi" class="block px-3 py-2 rounded-lg text-base font-medium bg-amber-600 text-white text-center mt-2">5. Kuis Evaluasi</a>
+        </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <header class="relative bg-gradient-to-br from-stone-900 via-amber-950 to-stone-900 text-white overflow-hidden">
+        <!-- Dekorasi Latar Abstrak Motif Anyaman -->
+        <div class="absolute inset-0 opacity-10" style="background-image: radial-gradient(#f59e0b 1px, transparent 1px); background-size: 24px 24px;"></div>
+        
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-8 space-y-4">
+                    <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-300 text-xs sm:text-sm font-semibold">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        <span>Kurikulum Merdeka • Fase F (Kelas XI SMA)</span>
+                    </div>
+                    <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+                        Analisis Ragam Kerajinan Nusantara & Mancanegara
+                    </h1>
+                    <p class="text-stone-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+                        Memahami konsep seni kerajinan berbasis kearifan lokal Nusantara (termasuk potensi lokal Kalimantan Tengah) serta membandingkannya dengan estetika kerajinan Mancanegara.
+                    </p>
+                    <div class="pt-2 flex flex-wrap gap-3 no-print">
+                        <a href="#materi-konsep" class="px-5 py-3 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-semibold text-sm sm:text-base shadow-lg shadow-amber-900/50 transition flex items-center gap-2">
+                            <i class="fa-solid fa-book-open"></i> Mulai Pembelajaran
+                        </a>
+                        <button onclick="window.print()" class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold text-sm sm:text-base transition flex items-center gap-2">
+                            <i class="fa-solid fa-print"></i> Cetak / Simpan PDF
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Kartu Info Sekolah -->
+                <div class="lg:col-span-4 bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-6 space-y-3">
+                    <div class="flex items-center space-x-3 border-b border-white/15 pb-3">
+                        <div class="p-2.5 bg-amber-500/20 rounded-xl text-amber-400">
+                            <i class="fa-solid fa-school text-xl"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-stone-300 uppercase tracking-wider">Satuan Pendidikan</p>
+                            <h2 class="font-display font-bold text-lg text-white">SMAN 1 Tamban Catur</h2>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 text-sm pt-1">
+                        <div>
+                            <span class="text-stone-400 block text-xs">Mata Pelajaran</span>
+                            <span class="font-semibold text-stone-100">Prakarya (Kerajinan)</span>
+                        </div>
+                        <div>
+                            <span class="text-stone-400 block text-xs">Kelas / Fase</span>
+                            <span class="font-semibold text-stone-100">XI / Fase F</span>
+                        </div>
+                        <div>
+                            <span class="text-stone-400 block text-xs">Alokasi Waktu</span>
+                            <span class="font-semibold text-stone-100">2 x 45 Menit (1 Pertemuan)</span>
+                        </div>
+                        <div>
+                            <span class="text-stone-400 block text-xs">Model Belajar</span>
+                            <span class="font-semibold text-stone-100">Discovery & PBL</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-14">
+
+        <!-- BAGIAN 1: INFORMASI UMUM & TUJUAN PEMBELAJARAN -->
+        <section id="informasi-umum" class="scroll-mt-20">
+            <div class="flex items-center space-x-3 mb-6">
+                <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-800 font-bold flex items-center justify-center">1</span>
+                <h2 class="font-display text-2xl font-bold text-slate-900">Komponen Inti Modul Ajar</h2>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Tujuan Pembelajaran (Fokus Utama Request) -->
+                <div class="md:col-span-2 bg-white rounded-2xl p-6 sm:p-8 border border-amber-200 shadow-sm relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-24 h-24 bg-amber-50 rounded-bl-full -z-0"></div>
+                    <div class="relative z-10">
+                        <span class="inline-block px-3 py-1 rounded-lg bg-amber-100 text-amber-800 text-xs font-bold uppercase tracking-wider mb-3">
+                            Tujuan Pembelajaran (TP)
+                        </span>
+                        <h3 class="font-display text-xl font-bold text-slate-900 mb-3">
+                            Menjelaskan Konsep Seni Kerajinan Nusantara atau Mancanegara
+                        </h3>
+                        <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-4">
+                            Melalui kegiatan observasi visual, diskusi kelompok, dan analisis ragam produk kerajinan, peserta didik kelas XI SMAN 1 Tamban Catur diharapkan mampu:
+                        </p>
+                        <ul class="space-y-2.5 text-sm sm:text-base text-slate-700">
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-emerald-600 mt-1"></i>
+                                <span><strong>Menjelaskan</strong> pengertian, prinsip dasar, dan karakteristik konsep seni kerajinan Nusantara dan Mancanegara dengan tepat.</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-emerald-600 mt-1"></i>
+                                <span><strong>Menganalisis</strong> ragam kerajinan Nusantara (berdasarkan bahan, teknik, fungsi pakai/hias, dan nilai simbolis budaya daerah) termasuk kerajinan khas Kalimantan Tengah (seperti anyaman purun & rotan).</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <i class="fa-solid fa-circle-check text-emerald-600 mt-1"></i>
+                                <span><strong>Membandingkan</strong> keunikan estetika dan filosofi kerajinan Nusantara dengan kerajinan Mancanegara sebagai inspirasi pengembangan wirausaha kerajinan.</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Pemahaman Bermakna & Profil Pelajar Pancasila -->
+                <div class="space-y-6">
+                    <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm">
+                        <h4 class="font-display font-bold text-slate-900 flex items-center gap-2 mb-2">
+                            <i class="fa-solid fa-lightbulb text-amber-500"></i> Pemahaman Bermakna
+                        </h4>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Seni kerajinan bukan sekadar benda pakai atau hiasan, melainkan cerminan identitas budaya, kearifan ekologis lingkungan sekitar (seperti lahan gambut/sungai di Tamban Catur), dan peluang ekonomi kreatif bernilai tinggi.
+                        </p>
+                    </div>
+
+                    <div class="bg-white rounded-2xl p-6 border border-stone-200 shadow-sm">
+                        <h4 class="font-display font-bold text-slate-900 flex items-center gap-2 mb-3">
+                            <i class="fa-solid fa-users text-amber-600"></i> Profil Pelajar Pancasila
+                        </h4>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="px-3 py-1.5 rounded-xl bg-stone-100 text-slate-700 text-xs font-semibold">Berkebinekaan Global</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-stone-100 text-slate-700 text-xs font-semibold">Bernalar Kritis</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-stone-100 text-slate-700 text-xs font-semibold">Kreatif</span>
+                            <span class="px-3 py-1.5 rounded-xl bg-stone-100 text-slate-700 text-xs font-semibold">Bergotong Royong</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pertanyaan Pemantik -->
+            <div class="mt-6 bg-amber-50/80 border border-amber-200 rounded-2xl p-6">
+                <h4 class="font-display font-bold text-amber-900 mb-3 flex items-center gap-2">
+                    <i class="fa-solid fa-comments text-amber-600"></i> Pertanyaan Pemantik (Apersepsi Kelas)
+                </h4>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm text-amber-950">
+                    <div class="bg-white/80 p-4 rounded-xl border border-amber-100">
+                        <span class="font-bold text-amber-700 block mb-1">Pertanyaan 1:</span>
+                        "Pernahkah kalian melihat tikar anyaman purun atau tas rotan di sekitar Tamban Catur dan Kapuas? Mengapa kerajinan tersebut bertahan hingga kini?"
+                    </div>
+                    <div class="bg-white/80 p-4 rounded-xl border border-amber-100">
+                        <span class="font-bold text-amber-700 block mb-1">Pertanyaan 2:</span>
+                        "Apa yang membedakan ukiran khas Dayak dengan keramik porselen biru-putih dari Tiongkok atau origami dari Jepang?"
+                    </div>
+                    <div class="bg-white/80 p-4 rounded-xl border border-amber-100">
+                        <span class="font-bold text-amber-700 block mb-1">Pertanyaan 3:</span>
+                        "Bagaimana cara agar kerajinan tradisional Nusantara tetap diminati generasi muda dan pasar mancanegara?"
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BAGIAN 2: MATERI INTI - KONSEP SENI KERAJINAN NUSANTARA & MANCANEGARA -->
+        <section id="materi-konsep" class="scroll-mt-20">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                <div class="flex items-center space-x-3">
+                    <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-800 font-bold flex items-center justify-center">2</span>
+                    <h2 class="font-display text-2xl font-bold text-slate-900">Konsep Seni Kerajinan Nusantara & Mancanegara</h2>
+                </div>
+                <span class="text-xs font-medium text-slate-500 bg-white px-3 py-1.5 rounded-full border border-stone-200">
+                    <i class="fa-solid fa-hand-pointer text-amber-600 mr-1"></i> Klik tab di bawah untuk mempelajari konsep
+                </span>
+            </div>
+
+            <!-- Tab Navigasi Materi -->
+            <div class="bg-white rounded-2xl border border-stone-200 shadow-sm overflow-hidden">
+                <div class="flex border-b border-stone-200 overflow-x-auto no-print">
+                    <button onclick="switchConceptTab('konsep-dasar')" id="tab-konsep-dasar" class="tab-btn tab-active px-6 py-4 text-sm whitespace-nowrap transition hover:bg-stone-50">
+                        A. Hakikat & Unsur Kerajinan
+                    </button>
+                    <button onclick="switchConceptTab('konsep-nusantara')" id="tab-konsep-nusantara" class="tab-btn px-6 py-4 text-sm text-slate-600 whitespace-nowrap transition hover:bg-stone-50">
+                        B. Konsep Kerajinan Nusantara
+                    </button>
+                    <button onclick="switchConceptTab('konsep-mancanegara')" id="tab-konsep-mancanegara" class="tab-btn px-6 py-4 text-sm text-slate-600 whitespace-nowrap transition hover:bg-stone-50">
+                        C. Konsep Kerajinan Mancanegara
+                    </button>
+                    <button onclick="switchConceptTab('perbandingan')" id="tab-perbandingan" class="tab-btn px-6 py-4 text-sm text-slate-600 whitespace-nowrap transition hover:bg-stone-50">
+                        D. Matriks Perbandingan
+                    </button>
+                </div>
+
+                <!-- Konten Tab A: Hakikat & Unsur -->
+                <div id="content-konsep-dasar" class="concept-content p-6 sm:p-8 space-y-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+                        <div class="space-y-4">
+                            <h3 class="font-display text-xl font-bold text-slate-900">Pengertian & Fungsi Seni Kerajinan (Kriya)</h3>
+                            <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                                <strong>Seni Kerajinan (Kriya)</strong> adalah cabang seni rupa yang menghasilkan benda-benda fungsional maupun estetis melalui keterampilan tangan (<em>handicraft</em>) yang tinggi, memadukan keahlian teknis, kepekaan rasa estetika, dan pemanfaatan karakteristik bahan alam maupun buatan.
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+                                <div class="p-4 rounded-xl bg-amber-50 border border-amber-100">
+                                    <h4 class="font-bold text-amber-900 text-sm mb-1"><i class="fa-solid fa-mug-hot mr-1"></i> Fungsi Pakai (Terapan)</h4>
+                                    <p class="text-xs text-slate-600">Mengutamakan nilai guna praktis dalam kehidupan sehari-hari (contoh: bakul purun, gerabah, pakaian batik).</p>
+                                </div>
+                                <div class="p-4 rounded-xl bg-stone-100 border border-stone-200">
+                                    <h4 class="font-bold text-slate-900 text-sm mb-1"><i class="fa-solid fa-palette mr-1"></i> Fungsi Hias (Estetis)</h4>
+                                    <p class="text-xs text-slate-600">Mengutamakan keindahan visual untuk memperindah ruangan atau upacara adat (contoh: patung ukir, lukisan kaca).</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 4 Pilar Analisis Kerajinan -->
+                        <div class="bg-stone-50 p-6 rounded-2xl border border-stone-200 space-y-3">
+                            <h4 class="font-display font-bold text-slate-800 text-base">4 Unsur Utama Analisis Produk Kerajinan:</h4>
+                            <div class="space-y-2.5 text-sm">
+                                <div class="flex items-center gap-3 bg-white p-3 rounded-xl shadow-xs">
+                                    <span class="w-7 h-7 rounded-full bg-amber-600 text-white font-bold text-xs flex items-center justify-center shrink-0">1</span>
+                                    <div><strong>Estetika & Ergonomi:</strong> Keindahan bentuk, proporsi, kenyamanan, dan keamanan saat digunakan.</div>
+                                </div>
+                                <div class="flex items-center gap-3 bg-white p-3 rounded-xl shadow-xs">
+                                    <span class="w-7 h-7 rounded-full bg-amber-600 text-white font-bold text-xs flex items-center justify-center shrink-0">2</span>
+                                    <div><strong>Material / Bahan:</strong> Bahan alam (serat, kayu, tanah liat, logam) atau bahan buatan/limbah.</div>
+                                </div>
+                                <div class="flex items-center gap-3 bg-white p-3 rounded-xl shadow-xs">
+                                    <span class="w-7 h-7 rounded-full bg-amber-600 text-white font-bold text-xs flex items-center justify-center shrink-0">3</span>
+                                    <div><strong>Teknik Pengerjaan:</strong> Teknik anyam, ukir, tenun, batik, cor/tempa, makrame, atau jahit.</div>
+                                </div>
+                                <div class="flex items-center gap-3 bg-white p-3 rounded-xl shadow-xs">
+                                    <span class="w-7 h-7 rounded-full bg-amber-600 text-white font-bold text-xs flex items-center justify-center shrink-0">4</span>
+                                    <div><strong>Nilai Filosofis & Simbolis:</strong> Makna doa, status sosial, ritual adat, dan kearifan lokal.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Konten Tab B: Konsep Kerajinan Nusantara -->
+                <div id="content-konsep-nusantara" class="concept-content hidden p-6 sm:p-8 space-y-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                        <div class="lg:col-span-7 space-y-4">
+                            <span class="px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">Kearifan Lokal & Tradisi</span>
+                            <h3 class="font-display text-xl font-bold text-slate-900">Konsep Seni Kerajinan Nusantara</h3>
+                            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                                Kerajinan Nusantara tumbuh dari interaksi harmonis masyarakat adat dengan alam lingkungannya (<em>ekologi budaya</em>). Setiap daerah memiliki kekhasan motif dan material yang diwariskan turun-temurun.
+                            </p>
+                            <ul class="space-y-2 text-sm text-slate-700">
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-leaf text-emerald-600 mt-1"></i>
+                                    <span><strong>Berbasis Sumber Daya Alam Lokal:</strong> Masyarakat lahan basah/gambut seperti di Kapuas & Tamban Catur memanfaatkan tanaman <em>purun</em>, <em>rotan</em>, dan <em>bambu</em> menjadi anyaman fungsional.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-dharmachakra text-amber-600 mt-1"></i>
+                                    <span><strong>Sarat Makna Simbolik & Spiritual:</strong> Motif ukiran Dayak (seperti motif <em>Batang Garing</em> atau <em>Burung Enggang</em>) maupun motif Batik Jawa mengandung filosofi kehidupan dan hubungan manusia dengan alam.</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <i class="fa-solid fa-hands text-blue-600 mt-1"></i>
+                                    <span><strong>Teknik Tradisional Presisi:</strong> Mengandalkan ketekunan tangan pengrajin dengan alat sederhana namun menghasilkan detail rumit.</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="lg:col-span-5">
+                            <div class="rounded-2xl overflow-hidden border border-stone-200 shadow-sm bg-stone-100">
+                                <img src="https://placehold.co/600x400/78350f/fef3c7?text=Kerajinan+Nusantara:+Anyaman+%26+Ukiran" alt="Ilustrasi Kerajinan Nusantara" class="w-full h-56 object-cover">
+                                <div class="p-4 bg-white">
+                                    <p class="text-xs font-semibold text-amber-800">Contoh Kontekstual Kalimantan Tengah:</p>
+                                    <p class="text-xs text-slate-600 mt-1">Anyaman tikar dan tas purun (<em>Eleocharis dulcis</em>) merupakan kerajinan ramah lingkungan kebanggaan masyarakat pesisir sungai dan rawa Kalimantan.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Konten Tab C: Konsep Kerajinan Mancanegara -->
+                <div id="content-konsep-mancanegara" class="concept-content hidden p-6 sm:p-8 space-y-6">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                        <div class="lg:col-span-7 space-y-4">
+                            <span class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-800 text-xs font-bold">Perspektif Global</span>
+                            <h3 class="font-display text-xl font-bold text-slate-900">Konsep Seni Kerajinan Mancanegara</h3>
+                            <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                                Kerajinan mancanegara mencerminkan sejarah peradaban dunia, iklim, serta perkembangan teknologi dan desain industri di berbagai benua (Asia Timur, Timur Tengah, Eropa, hingga Amerika).
+                            </p>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
+                                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                                    <strong class="text-slate-900 block">1. Asia Timur (Jepang & Tiongkok)</strong>
+                                    <span class="text-xs text-slate-600">Menonjolkan kesederhanaan zen, presisi geometris (Origami, Keramik Porselen Dinasti Ming, Kintsugi).</span>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                                    <strong class="text-slate-900 block">2. Timur Tengah & Turki</strong>
+                                    <span class="text-xs text-slate-600">Kaya akan motif geometris islami, kaligrafi, tenun karpet Persia, dan kerajinan mozaik kaca/logam kuningan.</span>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                                    <strong class="text-slate-900 block">3. Eropa (Skandinavia & Italia)</strong>
+                                    <span class="text-xs text-slate-600">Desain minimalis fungsional (kayu/kulit Skandinavia) serta seni kaca tiup Murano Italia yang mewah.</span>
+                                </div>
+                                <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
+                                    <strong class="text-slate-900 block">4. Amerika Latin & Afrika</strong>
+                                    <span class="text-xs text-slate-600">Warna-warna kontras cerah pada tekstil tenun Andes dan topeng kayu/manik-manik ritual Afrika.</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-5">
+                            <div class="rounded-2xl overflow-hidden border border-stone-200 shadow-sm bg-stone-100">
+                                <img src="https://placehold.co/600x400/1e3a8a/e0e7ff?text=Kerajinan+Mancanegara:+Keramik+%26+Kaca" alt="Ilustrasi Kerajinan Mancanegara" class="w-full h-56 object-cover">
+                                <div class="p-4 bg-white">
+                                    <p class="text-xs font-semibold text-indigo-800">Karakteristik Umum Mancanegara:</p>
+                                    <p class="text-xs text-slate-600 mt-1">Banyak memadukan teknik kriya tradisional dengan standar ergonomi modern, efisiensi produksi, dan eksplorasi material baru.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Konten Tab D: Matriks Perbandingan -->
+                <div id="content-perbandingan" class="concept-content hidden p-6 sm:p-8">
+                    <h3 class="font-display text-xl font-bold text-slate-900 mb-4">Perbandingan Konsep Kerajinan Nusantara vs Mancanegara</h3>
+                    <div class="overflow-x-auto rounded-xl border border-stone-200">
+                        <table class="w-full text-left border-collapse text-sm">
+                            <thead>
+                                <tr class="bg-stone-100 text-slate-800 border-b border-stone-200">
+                                    <th class="p-4 font-bold">Aspek Analisis</th>
+                                    <th class="p-4 font-bold text-amber-800">Kerajinan Nusantara</th>
+                                    <th class="p-4 font-bold text-indigo-800">Kerajinan Mancanegara</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-stone-200 bg-white">
+                                <tr>
+                                    <td class="p-4 font-semibold text-slate-900">Sumber Inspirasi Motif</td>
+                                    <td class="p-4 text-slate-600">Flora, fauna lokal, mitologi adat, dan filosofi religius/spiritualitas daerah.</td>
+                                    <td class="p-4 text-slate-600">Geometri matematis, arsitektur klasik, filosofi alam (Zen), dan tren desain modern.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-semibold text-slate-900">Bahan Baku Utama</td>
+                                    <td class="p-4 text-slate-600">Dominan bahan alam tropis (rotan, purun, bambu, kayu ulin/jati, serat nanas, tanah liat).</td>
+                                    <td class="p-4 text-slate-600">Kaolin/porselen halus, wol domba, kaca silika, kulit samak, kayu pinus/oak, logam campuran.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-semibold text-slate-900">Proses & Teknik</td>
+                                    <td class="p-4 text-slate-600">Padat karya (<em>handmade</em> murni), mengutamakan ketelitian rasa dan tradisi turun-temurun.</td>
+                                    <td class="p-4 text-slate-600">Kombinasi teknik kriya tradisional dengan alat bantu presisi tinggi / semi-industri.</td>
+                                </tr>
+                                <tr>
+                                    <td class="p-4 font-semibold text-slate-900">Orientasi Fungsi</td>
+                                    <td class="p-4 text-slate-600">Perlengkapan upacara adat, kebutuhan rumah tangga tradisional, dan cenderamata budaya.</td>
+                                    <td class="p-4 text-slate-600">Fungsionalitas modern (<em>minimalism</em>), dekorasi interior kontemporer, dan koleksi seni.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BAGIAN 3: KATALOG EKSPLORASI & ANALISIS RAGAM KERAJINAN -->
+        <section id="ragam-analisis" class="scroll-mt-20">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+                <div>
+                    <div class="flex items-center space-x-3 mb-2">
+                        <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-800 font-bold flex items-center justify-center">3</span>
+                        <h2 class="font-display text-2xl font-bold text-slate-900">Eksplorasi Ragam Kerajinan</h2>
+                    </div>
+                    <p class="text-slate-600 text-sm">Filter berdasarkan kategori untuk membedah konsep, bahan, teknik, dan fungsi setiap karya.</p>
+                </div>
+
+                <!-- Filter Kategori -->
+                <div class="flex flex-wrap gap-2 no-print">
+                    <button onclick="filterCrafts('all')" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-amber-600 text-white transition">Semua (6)</button>
+                    <button onclick="filterCrafts('nusantara')" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-stone-200 text-slate-700 hover:bg-amber-50 transition">Nusantara</button>
+                    <button onclick="filterCrafts('kalteng')" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-stone-200 text-slate-700 hover:bg-amber-50 transition">Khas Kalteng</button>
+                    <button onclick="filterCrafts('mancanegara')" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-white border border-stone-200 text-slate-700 hover:bg-amber-50 transition">Mancanegara</button>
+                </div>
+            </div>
+
+            <!-- Grid Kartu Kerajinan -->
+            <div id="craft-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Kartu akan dirender via JavaScript -->
+            </div>
+        </section>
+
+        <!-- BAGIAN 4: LKPD DIGITAL INTERAKTIF (LEMBAR KERJA PESERTA DIDIK) -->
+        <section id="lkpd-interaktif" class="scroll-mt-20">
+            <div class="bg-white rounded-3xl border border-stone-200 shadow-sm p-6 sm:p-8 lg:p-10">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-stone-200 pb-6 mb-6">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold uppercase mb-2">
+                            Aktivitas Peserta Didik (LKPD)
+                        </span>
+                        <h2 class="font-display text-2xl font-bold text-slate-900">Lembar Analisis Konsep & Ragam Kerajinan</h2>
+                        <p class="text-sm text-slate-600 mt-1">Isi hasil analisis kelompok/individu di bawah ini, lalu salin atau unduh laporan untuk dikumpulkan kepada Guru.</p>
+                    </div>
+                    <div class="flex gap-2 no-print">
+                        <button onclick="fillExampleLKPD()" class="px-4 py-2 rounded-xl bg-stone-100 hover:bg-stone-200 text-slate-700 text-xs sm:text-sm font-semibold transition">
+                            <i class="fa-solid fa-wand-magic-sparkles mr-1 text-amber-600"></i> Isi Contoh
+                        </button>
+                    </div>
+                </div>
+
+                <form id="lkpd-form" class="space-y-6">
+                    <!-- Identitas Siswa -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 bg-stone-50 p-4 rounded-2xl border border-stone-200">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Nama Siswa / Kelompok</label>
+                            <input type="text" id="lkpd-nama" placeholder="Contoh: Kelompok 1 (Rina, Budi...)" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Kelas</label>
+                            <input type="text" id="lkpd-kelas" value="XI - SMAN 1 Tamban Catur" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm bg-white focus:ring-2 focus:ring-amber-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 uppercase mb-1">Objek Kerajinan yang Dianalisis</label>
+                            <select id="lkpd-objek" class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm bg-white focus:ring-2 focus:ring-amber-500 outline-none">
+                                <option value="Anyaman Purun (Kalimantan Tengah)">Anyaman Purun (Kalimantan Tengah)</option>
+                                <option value="Ukiran Talawang Dayak (Kalimantan)">Ukiran Talawang Dayak (Kalimantan)</option>
+                                <option value="Batik Tulis Pekalongan / Solo (Jawa)">Batik Tulis (Jawa)</option>
+                                <option value="Tenun Songket (Sumatera)">Tenun Songket (Sumatera)</option>
+                                <option value="Keramik Porselen Biru-Putih (Tiongkok - Mancanegara)">Keramik Porselen (Tiongkok - Mancanegara)</option>
+                                <option value="Origami / Kintsugi (Jepang - Mancanegara)">Seni Kintsugi / Origami (Jepang - Mancanegara)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Pertanyaan Analisis LKPD -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-bold text-slate-800 mb-1.5">
+                                1. Jelaskan Konsep Dasar & Filosofi Kerajinan Tersebut:
+                            </label>
+                            <textarea id="lkpd-konsep" rows="4" placeholder="Jelaskan asal daerah (Nusantara/Mancanegara), nilai budaya, dan makna simbolis motifnya..." class="w-full p-3.5 rounded-xl border border-stone-300 text-sm focus:ring-2 focus:ring-amber-500 outline-none"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-slate-800 mb-1.5">
+                                2. Analisis Bahan Baku & Teknik Pembuatan:
+                            </label>
+                            <textarea id="lkpd-teknik" rows="4" placeholder="Sebutkan bahan utama/pendukung serta tahapan teknik yang digunakan (misal: menganyam, mengukir, membakar)..." class="w-full p-3.5 rounded-xl border border-stone-300 text-sm focus:ring-2 focus:ring-amber-500 outline-none"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-slate-800 mb-1.5">
+                                3. Analisis Fungsi (Pakai / Hias) & Estetika:
+                            </label>
+                            <textarea id="lkpd-fungsi" rows="3" placeholder="Apakah produk ini mengutamakan fungsi pakai atau fungsi hias? Bagaimana keindahan bentuk/warnanya?" class="w-full p-3.5 rounded-xl border border-stone-300 text-sm focus:ring-2 focus:ring-amber-500 outline-none"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-slate-800 mb-1.5">
+                                4. Ide Inovasi Wirausaha di Lingkungan Tamban Catur:
+                            </label>
+                            <textarea id="lkpd-inovasi" rows="3" placeholder="Bagaimana ide modifikasi agar kerajinan ini menarik minat pasar modern/wisatawan?" class="w-full p-3.5 rounded-xl border border-stone-300 text-sm focus:ring-2 focus:ring-amber-500 outline-none"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Tombol Aksi LKPD -->
+                    <div class="flex flex-wrap items-center justify-between gap-4 pt-2 no-print">
+                        <div id="lkpd-feedback" class="text-sm font-medium text-emerald-700 hidden">
+                            <i class="fa-solid fa-check-circle mr-1"></i> Laporan berhasil disalin ke clipboard!
+                        </div>
+                        <div class="flex flex-wrap gap-3 ml-auto">
+                            <button type="button" onclick="copyLKPD()" class="px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white font-semibold text-sm shadow-sm transition flex items-center gap-2">
+                                <i class="fa-solid fa-copy"></i> Salin Hasil LKPD
+                            </button>
+                            <button type="button" onclick="downloadLKPD()" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-semibold text-sm shadow-sm transition flex items-center gap-2">
+                                <i class="fa-solid fa-download"></i> Unduh File (.txt)
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </section>
+
+        <!-- BAGIAN 5: ASESMEN FORMATIF (KUIS INTERAKTIF) -->
+        <section id="evaluasi" class="scroll-mt-20">
+            <div class="bg-gradient-to-br from-amber-900 to-stone-900 rounded-3xl p-6 sm:p-8 lg:p-10 text-white shadow-lg">
+                <div class="max-w-3xl mx-auto">
+                    <div class="text-center mb-8">
+                        <span class="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/30 text-amber-300 text-xs font-bold uppercase">
+                            Asesmen Formatif
+                        </span>
+                        <h2 class="font-display text-2xl sm:text-3xl font-bold mt-2">Uji Pemahaman Konsep Kerajinan</h2>
+                        <p class="text-stone-300 text-sm mt-1">Jawab 5 pertanyaan berikut untuk mengukur ketercapaian tujuan pembelajaran hari ini.</p>
+                    </div>
+
+                    <div id="quiz-container" class="space-y-6">
+                        <!-- Soal dirender lewat JavaScript -->
+                    </div>
+
+                    <div class="mt-8 flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-white/15">
+                        <div id="quiz-result" class="text-base font-bold text-amber-300"></div>
+                        <div class="flex gap-3">
+                            <button onclick="resetQuiz()" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-semibold transition">
+                                Ulangi Kuis
+                            </button>
+                            <button onclick="submitQuiz()" class="px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-stone-950 text-sm font-bold shadow-lg transition">
+                                Periksa Nilai Saya
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal Detail Kerajinan -->
+    <div id="craft-modal" class="fixed inset-0 z-50 hidden bg-slate-900/70 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl animate-fade-in">
+            <div class="relative">
+                <img id="modal-img" src="" alt="Detail Kerajinan" class="w-full h-56 sm:h-64 object-cover">
+                <button onclick="closeModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-black/60 hover:bg-black text-white flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+                <span id="modal-badge" class="absolute bottom-4 left-4 px-3 py-1 rounded-full text-xs font-bold bg-amber-600 text-white shadow"></span>
+            </div>
+            <div class="p-6 sm:p-8 space-y-4">
+                <div>
+                    <p id="modal-origin" class="text-xs font-bold text-amber-700 uppercase tracking-wider"></p>
+                    <h3 id="modal-title" class="font-display text-2xl font-bold text-slate-900"></h3>
+                </div>
+                <p id="modal-desc" class="text-sm text-slate-600 leading-relaxed"></p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs">
+                    <div class="p-3 rounded-xl bg-stone-50 border border-stone-200">
+                        <strong class="text-slate-900 block mb-1">Bahan & Teknik:</strong>
+                        <span id="modal-tech" class="text-slate-600"></span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-amber-50 border border-amber-100">
+                        <strong class="text-amber-950 block mb-1">Konsep & Nilai Filosofis:</strong>
+                        <span id="modal-philo" class="text-amber-900"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-stone-200 mt-16 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-500">
+            <div>
+                <strong class="text-slate-800">Modul Ajar Prakarya dan Kewirausahaan (PKWU) Kelas XI</strong>
+                <span class="block sm:inline sm:ml-2">• SMAN 1 Tamban Catur, Kab. Kapuas, Kalimantan Tengah</span>
+            </div>
+            <div class="text-xs">
+                Disusun untuk Pembelajaran Kurikulum Merdeka
+            </div>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT INTERAKTIF -->
+    <script>
+        // Data Ragam Kerajinan Nusantara, Khas Kalteng, dan Mancanegara
+        const craftsData = [
+            {
+                id: 1,
+                title: "Anyaman Purun (Tikar & Tas)",
+                origin: "Kalimantan Tengah (Kapuas & Tamban Catur)",
+                category: "kalteng",
+                categoryLabel: "Khas Kalteng • Nusantara",
+                functionType: "Fungsi Pakai & Hias",
+                img: "https://placehold.co/600x400/92400e/fef3c7?text=Anyaman+Purun+Kalteng",
+                summary: "Kerajinan ramah lingkungan dari tanaman rawa/gambut yang dianyam menjadi tikar, bakul, hingga tas modern.",
+                tech: "Bahan: Rumput Purun Danau/Tikus yang dikeringkan & ditumbuk pipih. Teknik: Anyam kepang/sasag dengan pewarna alami maupun sintetis.",
+                philo: "Simbol kearifan ekologis masyarakat lahan basah Kalimantan dalam menjaga kelestarian alam gambut sekaligus menopang ekonomi keluarga."
+            },
+            {
+                id: 2,
+                title: "Ukiran Perisai Talawang",
+                origin: "Suku Dayak, Kalimantan",
+                category: "kalteng",
+                categoryLabel: "Khas Kalteng • Nusantara",
+                functionType: "Fungsi Hias & Simbol Adat",
+                img: "https://placehold.co/600x400/7f1d1d/fee2e2?text=Ukiran+Talawang+Dayak",
+                summary: "Perisai kayu tradisional dengan ukiran motif kamang dan burung enggang yang sarat makna perlindungan.",
+                tech: "Bahan: Kayu Ulin atau Kayu Pelantan yang ringan namun kuat. Teknik: Ukir pahat relief dan pewarnaan kontras (merah, hitam, putih, kuning).",
+                philo: "Melambangkan keberanian, perlindungan diri, dan keharmonisan hubungan manusia dengan leluhur serta alam semesta."
+            },
+            {
+                id: 3,
+                title: "Batik Tulis Nusantara",
+                origin: "Pekalongan, Solo & Yogyakarta (Jawa)",
+                category: "nusantara",
+                categoryLabel: "Nusantara (Warisan Dunia)",
+                functionType: "Fungsi Pakai & Adat",
+                img: "https://placehold.co/600x400/451a03/fde68a?text=Batik+Tulis+Nusantara",
+                summary: "Seni melukis di atas kain menggunakan malam (lilin) panas dengan canting sehingga membentuk motif bermakna.",
+                tech: "Bahan: Kain mori katun/sutra, malam batik, pewarna alam (soga, indigo). Teknik: Rintang warna menggunakan canting tulis.",
+                philo: "Setiap motif (seperti Parang, Kawung, Mega Mendung) merupakan doa, harapan kebijaksanaan, dan tata krama sosial pemakainya."
+            },
+            {
+                id: 4,
+                title: "Anyaman Rotan (Lampit & Furnitur)",
+                origin: "Kalimantan & Cirebon",
+                category: "nusantara",
+                categoryLabel: "Nusantara",
+                functionType: "Fungsi Pakai",
+                img: "https://placehold.co/600x400/713f12/fef9c3?text=Kerajinan+Anyam+Rotan",
+                summary: "Pemanfaatan batang rotan hutan tropis yang lentur dan kuat menjadi lampit lantai, kursi, dan keranjang.",
+                tech: "Bahan: Rotan pilihan yang dibelah/disayat. Teknik: Jalinan kulit kambing/benang (lampit) dan anyaman lilit/lengkung.",
+                philo: "Mencerminkan kelenturan sikap (adaptif) namun memiliki kekuatan karakter yang kokoh dalam menghadapi tantangan hidup."
+            },
+            {
+                id: 5,
+                title: "Keramik Porselen Biru-Putih",
+                origin: "Jingdezhen, Tiongkok (Mancanegara)",
+                category: "mancanegara",
+                categoryLabel: "Mancanegara (Asia Timur)",
+                functionType: "Fungsi Pakai & Koleksi",
+                img: "https://placehold.co/600x400/1e3a8a/dbeafe?text=Porselen+Biru+Putih+Tiongkok",
+                summary: "Kerajinan keramik halus berdinding tipis dengan lukisan pigmen kobalt biru di bawah lapisan glasir bening.",
+                tech: "Bahan: Tanah liat Kaolin murni & oksida kobalt. Teknik: Putar (throwing), lukis kuas halus, glasir, dan pembakaran suhu tinggi (>1300°C).",
+                philo: "Memadukan kesucian warna putih dan ketenangan biru dengan lukisan alam (naga, awan, bunga teratai) sebagai simbol kemakmuran."
+            },
+            {
+                id: 6,
+                title: "Seni Kintsugi & Origami",
+                origin: "Jepang (Mancanegara)",
+                category: "mancanegara",
+                categoryLabel: "Mancanegara (Asia Timur)",
+                functionType: "Fungsi Estetis & Filosofis",
+                img: "https://placehold.co/600x400/312e81/e0e7ff?text=Kintsugi+%26+Origami+Jepang",
+                summary: "Kintsugi adalah seni memperbaiki keramik retak dengan pernis emas, sedangkan Origami adalah seni melipat kertas presisi.",
+                tech: "Bahan: Keramik pecah, getah pohon urushi & bubuk emas (Kintsugi); Kertas Washi (Origami). Teknik: Sambung-rekat artistik & lipat geometris.",
+                philo: "Filosofi Wabi-Sabi: menerima ketidaksempurnaan dan menjadikan bekas luka/retakan sebagai bagian sejarah yang indah dan bernilai."
+            }
+        ];
+
+        // Soal Kuis Evaluasi
+        const quizQuestions = [
+            {
+                q: "1. Apa yang menjadi ciri utama konsep seni kerajinan Nusantara dibandingkan produk pabrik massal?",
+                options: [
+                    "Menggunakan mesin otomatis sepenuhnya tanpa sentuhan tangan",
+                    "Berbasis kearifan lokal, mengandalkan keterampilan tangan, dan sarat makna simbolis budaya",
+                    "Selalu menggunakan bahan plastik sintetis impor",
+                    "Tidak memiliki fungsi pakai sama sekali"
+                ],
+                answer: 1
+            },
+            {
+                q: "2. Tanaman rawa/gambut yang banyak tumbuh di wilayah Kapuas & Tamban Catur dan dimanfaatkan masyarakat menjadi kerajinan anyaman tikar serta tas adalah...",
+                options: [
+                    "Kapas",
+                    "Purun",
+                    "Cendana",
+                    "Goni sintetis"
+                ],
+                answer: 1
+            },
+            {
+                q: "3. Dalam menganalisis produk kerajinan, aspek yang menilai keindahan bentuk, proporsi warna, serta kenyamanan saat digunakan disebut aspek...",
+                options: [
+                    "Estetika dan Ergonomi",
+                    "Distribusi dan Pemasaran",
+                    "Akuntansi Biaya",
+                    "Administrasi Gudang"
+                ],
+                answer: 0
+            },
+            {
+                q: "4. Manakah pasangan kerajinan Mancanegara dan negara asalnya yang paling tepat?",
+                options: [
+                    "Batik Parang – Jepang",
+                    "Ukiran Talawang – Tiongkok",
+                    "Keramik Porselen Biru-Putih – Tiongkok",
+                    "Anyaman Purun – Italia"
+                ],
+                answer: 2
+            },
+            {
+                q: "5. Seni kerajinan Jepang yang memperbaiki keramik retak menggunakan pernis bertabur emas dengan filosofi menghargai ketidaksempurnaan disebut...",
+                options: [
+                    "Ikebana",
+                    "Kintsugi",
+                    "Makrame",
+                    "Mozaik"
+                ],
+                answer: 1
+            }
+        ];
+
+        // Toggle Mobile Menu
+        document.getElementById('mobile-menu-btn').addEventListener('click', () => {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+
+        // Switch Tab Konsep Materi
+        function switchConceptTab(tabName) {
+            document.querySelectorAll('.concept-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('tab-active');
+                btn.classList.add('text-slate-600');
+            });
+
+            document.getElementById('content-' + tabName).classList.remove('hidden');
+            const activeBtn = document.getElementById('tab-' + tabName);
+            activeBtn.classList.add('tab-active');
+            activeBtn.classList.remove('text-slate-600');
+        }
+
+        // Render Katalog Ragam Kerajinan
+        function renderCrafts(filter = 'all') {
+            const grid = document.getElementById('craft-grid');
+            grid.innerHTML = '';
+
+            const filtered = filter === 'all' 
+                ? craftsData 
+                : craftsData.filter(item => item.category === filter || (filter === 'nusantara' && item.category === 'kalteng'));
+
+            filtered.forEach(craft => {
+                const badgeColor = craft.category === 'mancanegara' 
+                    ? 'bg-indigo-100 text-indigo-800' 
+                    : (craft.category === 'kalteng' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800');
+
+                const card = `
+                    <div class="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-xs hover:shadow-md transition flex flex-col justify-between group">
+                        <div>
+                            <div class="relative overflow-hidden h-48 bg-stone-200">
+                                <img src="${craft.img}" alt="${craft.title}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                                <span class="absolute top-3 left-3 px-2.5 py-1 rounded-lg text-xs font-bold ${badgeColor}">
+                                    ${craft.categoryLabel}
+                                </span>
+                            </div>
+                            <div class="p-5">
+                                <p class="text-xs font-semibold text-slate-400 mb-1"><i class="fa-solid fa-location-dot mr-1 text-amber-600"></i>${craft.origin}</p>
+                                <h3 class="font-display font-bold text-lg text-slate-900 mb-2">${craft.title}</h3>
+                                <p class="text-sm text-slate-600 line-clamp-2 mb-3">${craft.summary}</p>
+                            </div>
+                        </div>
+                        <div class="px-5 pb-5 pt-2 border-t border-stone-100 flex items-center justify-between">
+                            <span class="text-xs font-medium text-slate-500">${craft.functionType}</span>
+                            <button onclick="openModal(${craft.id})" class="text-xs font-bold text-amber-700 hover:text-amber-900 flex items-center gap-1">
+                                Bedah Konsep <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.innerHTML += card;
+            });
+        }
+
+        // Filter Tombol
+        function filterCrafts(category) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-amber-600', 'text-white');
+                btn.classList.add('bg-white', 'border', 'border-stone-200', 'text-slate-700');
+            });
+            event.target.classList.remove('bg-white', 'border', 'border-stone-200', 'text-slate-700');
+            event.target.classList.add('bg-amber-600', 'text-white');
+            renderCrafts(category);
+        }
+
+        // Modal Detail
+        function openModal(id) {
+            const craft = craftsData.find(c => c.id === id);
+            if (!craft) return;
+
+            document.getElementById('modal-img').src = craft.img;
+            document.getElementById('modal-badge').textContent = craft.categoryLabel;
+            document.getElementById('modal-origin').textContent = craft.origin + ' • ' + craft.functionType;
+            document.getElementById('modal-title').textContent = craft.title;
+            document.getElementById('modal-desc').textContent = craft.summary;
+            document.getElementById('modal-tech').textContent = craft.tech;
+            document.getElementById('modal-philo').textContent = craft.philo;
+
+            document.getElementById('craft-modal').classList.remove('hidden');
+        }
+
+        function closeModal() {
+            document.getElementById('craft-modal').classList.add('hidden');
+        }
+
+        // Fungsi LKPD Interaktif
+        function fillExampleLKPD() {
+            document.getElementById('lkpd-nama').value = "Kelompok 1 (Andi, Siti, Rahmat)";
+            document.getElementById('lkpd-objek').value = "Anyaman Purun (Kalimantan Tengah)";
+            document.getElementById('lkpd-konsep').value = "Kerajinan Anyaman Purun merupakan kerajinan khas Nusantara dari wilayah lahan gambut Kalimantan Tengah (seperti Kapuas dan Tamban Catur). Konsepnya mencerminkan kearifan lokal masyarakat dalam memanfaatkan tumbuhan rawa secara berkelanjutan.";
+            document.getElementById('lkpd-teknik').value = "Bahan utama adalah rumput purun (Eleocharis dulcis) yang dipanen, dijemur hingga kering, ditumbuk agar pipih/lentur, diberi pewarna, lalu dianyam menggunakan teknik anyaman sasag/kepang.";
+            document.getElementById('lkpd-fungsi').value = "Mengutamakan fungsi pakai (tikar, bakul, tas belanja ramah lingkungan) dengan estetika pola geometris anyaman dan perpaduan warna cerah maupun natural.";
+            document.getElementById('lkpd-inovasi').value = "Memodifikasi tas anyaman purun dengan tambahan tali kulit sintetis, furing kain batik Kalimantan, serta desain laptop sleeve kekinian untuk pasar anak muda.";
+        }
+
+        function getLKPDText() {
+            const nama = document.getElementById('lkpd-nama').value || "(Belum diisi)";
+            const kelas = document.getElementById('lkpd-kelas').value;
+            const objek = document.getElementById('lkpd-objek').value;
+            const konsep = document.getElementById('lkpd-konsep').value || "-";
+            const teknik = document.getElementById('lkpd-teknik').value || "-";
+            const fungsi = document.getElementById('lkpd-fungsi').value || "-";
+            const inovasi = document.getElementById('lkpd-inovasi').value || "-";
+
+            return `====================================================
+LAPORAN ANALISIS RAGAM KERAJINAN (PKWU KELAS XI)
+SMAN 1 TAMBAN CATUR
+====================================================
+Nama / Kelompok : ${nama}
+Kelas           : ${kelas}
+Objek Analisis  : ${objek}
+
+1. KONSEP DASAR & FILOSOFI:
+${konsep}
+
+2. ANALISIS BAHAN BAKU & TEKNIK:
+${teknik}
+
+3. ANALISIS FUNGSI & ESTETIKA:
+${fungsi}
+
+4. IDE INOVASI WIRAUSAHA:
+${inovasi}
+====================================================`;
+        }
+
+        function copyLKPD() {
+            const text = getLKPDText();
+            const tempTextArea = document.createElement("textarea");
+            tempTextArea.value = text;
+            document.body.appendChild(tempTextArea);
+            tempTextArea.select();
+            document.execCommand("copy");
+            document.body.removeChild(tempTextArea);
+
+            const feedback = document.getElementById('lkpd-feedback');
+            feedback.classList.remove('hidden');
+            setTimeout(() => feedback.classList.add('hidden'), 4000);
+        }
+
+        function downloadLKPD() {
+            const text = getLKPDText();
+            const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "LKPD_Analisis_Kerajinan_SMAN1_TambanCatur.txt";
+            a.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // Render & Logika Kuis Evaluasi
+        function renderQuiz() {
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = '';
+
+            quizQuestions.forEach((item, qIdx) => {
+                let optionsHTML = '';
+                item.options.forEach((opt, oIdx) => {
+                    optionsHTML += `
+                        <label class="flex items-center space-x-3 p-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 cursor-pointer transition">
+                            <input type="radio" name="q${qIdx}" value="${oIdx}" class="w-4 h-4 text-amber-500 focus:ring-amber-500">
+                            <span class="text-sm text-stone-200">${opt}</span>
+                        </label>
+                    `;
+                });
+
+                container.innerHTML += `
+                    <div id="qbox-${qIdx}" class="bg-white/5 border border-white/10 rounded-2xl p-5 space-y-3">
+                        <p class="font-semibold text-white text-sm sm:text-base">${item.q}</p>
+                        <div class="space-y-2">${optionsHTML}</div>
+                    </div>
+                `;
+            });
+        }
+
+        function submitQuiz() {
+            let score = 0;
+            quizQuestions.forEach((item, qIdx) => {
+                const selected = document.querySelector(`input[name="q${qIdx}"]:checked`);
+                const box = document.getElementById(`qbox-${qIdx}`);
+                box.classList.remove('border-emerald-500', 'border-rose-500');
+
+                if (selected && parseInt(selected.value) === item.answer) {
+                    score++;
+                    box.classList.add('border-emerald-400');
+                } else {
+                    box.classList.add('border-rose-400');
+                }
+            });
+
+            const finalScore = score * 20;
+            const resultEl = document.getElementById('quiz-result');
+            resultEl.innerHTML = `Skor Anda: <span class="text-2xl text-white">${finalScore}</span> / 100 (${score} dari ${quizQuestions.length} benar)`;
+        }
+
+        function resetQuiz() {
+            renderQuiz();
+            document.getElementById('quiz-result').innerHTML = '';
+        }
+
+        // Inisialisasi saat halaman dimuat
+        window.addEventListener('DOMContentLoaded', () => {
+            renderCrafts('all');
+            renderQuiz();
+        });
+    </script>
+</body>
+</html>
